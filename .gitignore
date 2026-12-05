@@ -159,3 +159,4 @@ vite.config.ts.timestamp-*
 # Environment variables
 .env
 node_modules/
+*.save
