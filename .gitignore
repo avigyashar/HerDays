@@ -160,3 +160,5 @@ vite.config.ts.timestamp-*
 .env
 node_modules/
 *.save
+
+.DS_Store
