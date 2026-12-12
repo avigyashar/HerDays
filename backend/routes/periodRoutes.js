@@ -1,3 +1,5 @@
+import { protect } from "../middleware/authMiddleware.js";
+import { authorize } from "../middleware/roleMiddleware.js";
 import express from "express";
 import {
   getPeriods,
@@ -7,6 +9,7 @@ import {
 } from "../controllers/periodController.js";
 
 const router = express.Router();
+router.use(protect, authorize("user"));
 
 router.get("/", getPeriods);
 router.post("/", addPeriod);
