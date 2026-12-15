@@ -1,6 +1,7 @@
 import { protect } from "../middleware/authMiddleware.js";
 import { authorize } from "../middleware/roleMiddleware.js";
 import express from "express";
+import { validatePeriod } from "../middleware/validate.js";
 import {
   getPeriods,
   addPeriod,
@@ -12,8 +13,8 @@ const router = express.Router();
 router.use(protect, authorize("user"));
 
 router.get("/", getPeriods);
-router.post("/", addPeriod);
-router.put("/:id", updatePeriod);
+router.post("/", validatePeriod, addPeriod);
+router.put("/:id", validatePeriod, updatePeriod);
 router.delete("/:id", deletePeriod);
 
 export default router;
