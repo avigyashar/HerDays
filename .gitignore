@@ -160,5 +160,7 @@ vite.config.ts.timestamp-*
 .env
 node_modules/
 *.save
+backend/uploads/*
+!backend/uploads/.gitkeep
 
 .DS_Store
