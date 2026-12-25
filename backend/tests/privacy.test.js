@@ -89,3 +89,10 @@ test("repeated wrong passwords are blocked", async () => {
   }
   assert.equal((await request("/auth/login", { body })).status, 429);
 });
+
+test("estimates use only the logged-in user's cycles", async () => {
+  await request("/periods", { cookie: owner, body: { start_date: "2026-02-02" } });
+  assert.ok((await request("/predictions", { cookie: owner })).data.prediction);
+  assert.deepEqual((await request("/predictions", { cookie: other })).data, { prediction: null, alerts: [] });
+  assert.equal((await request("/predictions", { cookie: admin })).status, 403);
+});
