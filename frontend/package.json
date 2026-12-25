@@ -2,7 +2,7 @@
   "name": "frontend",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build" },
-  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "react-router-dom": "^7.1.0" },
+  "scripts": { "dev": "vite", "build": "vite build", "test": "node --test" },
+  "dependencies": { "nepali-date-converter": "^3.4.2", "react": "^19.0.0", "react-dom": "^19.0.0", "react-router-dom": "^7.1.0" },
   "devDependencies": { "vite": "^6.0.0", "@vitejs/plugin-react": "^4.3.0" }
 }
