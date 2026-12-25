@@ -71,5 +71,11 @@ select, textarea { font: inherit; padding: .65rem; border: 1px solid var(--ink);
 button.cal-day { padding: 0; aspect-ratio: 1; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: .85rem; }
 button.cal-day.on { background: var(--rose); border-color: var(--rose); color: #fff; }
 button.cal-day.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+button.cal-day { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+.cal-bs { font-size: .65rem; }
+.cal-head strong { white-space: nowrap; }
+.visuals { margin-top: 1rem; }
+.cal-head .ghost { padding-inline: .6rem; }
+.cal-months { margin: 0 0 .5rem; text-align: center; font-size: .85rem; }
 .visuals svg { width: 100%; height: auto; }
 @media (max-width: 60rem) { .visuals { grid-template-columns: 1fr; } }

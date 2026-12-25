@@ -1,8 +1,15 @@
+import { toBs } from "./bsDate.js";
+
+const bsLabel = (iso) => {
+  const bs = toBs(iso);
+  return bs ? `${bs.month} ${bs.day}` : iso.slice(5);
+};
+
 const toDay = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
 
-export default function CycleChart({ logs }) {
+export default function CycleChart({ logs, showBs }) {
   const starts = logs.map((l) => l.start_date).sort();
-  const lengths = starts.slice(1).map((s, i) => ({ label: s.slice(5), days: toDay(s) - toDay(starts[i]) })).slice(-6);
+  const lengths = starts.slice(1).map((s, i) => ({ label: showBs ? bsLabel(s) : s.slice(5), days: toDay(s) - toDay(starts[i]) })).slice(-6);
 
   if (lengths.length === 0) return <p className="muted">Add at least two logs to see your cycle lengths.</p>;
 
@@ -25,7 +32,7 @@ export default function CycleChart({ logs }) {
           </g>
         ))}
       </svg>
-      <p className="muted small">Days between period start dates. Labels show month-day. The dashed line is your average.</p>
+      <p className="muted small">Days between period start dates. The dashed line is your average.</p>
     </div>
   );
 }

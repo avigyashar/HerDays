@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Calendar from "../components/Calendar.jsx";
 import CycleChart from "../components/CycleChart.jsx";
+import { formatBs } from "../components/bsDate.js";
+import { useShowBs } from "../components/useShowBs.js";
 import { api } from "../api/client.js";
 
 const empty = { start_date: "", end_date: "", flow: "", symptoms: "", notes: "" };
@@ -11,6 +13,10 @@ export default function Cycles() {
   const [form, setForm] = useState(empty);
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState("");
+  const [showBs, setShowBs] = useShowBs();
+
+  const bs = (d) => (showBs ? formatBs(d) : "");
+  const showBoth = (d) => (bs(d) ? `${show(d)} (${bs(d)})` : show(d));
 
   const load = () => api("/periods").then(setLogs).catch((e) => setError(e.message));
   useEffect(() => { load(); }, []);
@@ -47,9 +53,13 @@ export default function Cycles() {
     <div className="panel split">
       <section>
         <h1>Your cycle log</h1>
+        <label className="check">
+          <input type="checkbox" checked={showBs} onChange={(e) => setShowBs(e.target.checked)} />
+          <span>Show Bikram Sambat dates</span>
+        </label>
         <div className="visuals">
-          <Calendar logs={logs} onPick={(d) => !editingId && setForm((f) => ({ ...f, start_date: d }))} />
-          <CycleChart logs={logs} />
+          <Calendar logs={logs} showBs={showBs} onPick={(d) => !editingId && setForm((f) => ({ ...f, start_date: d }))} />
+          <CycleChart logs={logs} showBs={showBs} />
         </div>
         <h2>History</h2>
         {logs.length === 0 && <p className="muted">No logs yet. Add your first one.</p>}
@@ -57,7 +67,7 @@ export default function Cycles() {
           {logs.map((l) => (
             <li key={l.id}>
               <div>
-                <strong>{show(l.start_date)}{l.end_date && ` to ${show(l.end_date)}`}</strong>
+                <strong>{showBoth(l.start_date)}{l.end_date && ` to ${showBoth(l.end_date)}`}</strong>
                 {l.flow && <span className="badge">{l.flow}</span>}
                 {l.symptoms && <p>{l.symptoms}</p>}
                 {l.notes && <p className="muted small">{l.notes}</p>}
@@ -74,8 +84,8 @@ export default function Cycles() {
       <aside>
         <h2>{editingId ? "Edit log" : "Add a log"}</h2>
         <form onSubmit={save}>
-          <label>Start date<input type="date" name="start_date" value={form.start_date} onChange={change} required /></label>
-          <label>End date (optional)<input type="date" name="end_date" value={form.end_date} onChange={change} /></label>
+          <label>Start date<input type="date" name="start_date" value={form.start_date} onChange={change} required /><span className="muted small">{bs(form.start_date)}</span></label>
+          <label>End date (optional)<input type="date" name="end_date" value={form.end_date} onChange={change} /><span className="muted small">{bs(form.end_date)}</span></label>
           <label>Flow
             <select name="flow" value={form.flow} onChange={change}>
               <option value="">Not set</option>
