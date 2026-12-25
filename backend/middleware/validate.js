@@ -20,7 +20,12 @@ export function validateLogin(req, res, next) {
   next();
 }
 
-const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v));
+// Date accepts "2026-02-30" and rolls it into March, so compare the result with the input.
+const isDate = (v) => {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const date = new Date(v);
+  return !isNaN(date) && date.toISOString().startsWith(v);
+};
 
 export function validatePeriod(req, res, next) {
   const { start_date, end_date, flow, symptoms, notes } = req.body ?? {};
