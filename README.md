@@ -15,3 +15,8 @@ Create it once, then run them:
     psql -U postgres -d herdays_test -f backend/db/schema.sql
     cd backend
     npm test
+
+Frontend tests (no database needed):
+
+    cd frontend
+    npm test
