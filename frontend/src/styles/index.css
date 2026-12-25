@@ -51,3 +51,25 @@ dd { font-weight: 600; overflow-wrap: anywhere; }
   .split > section, .split > aside { padding: 1.5rem; }
   .split > aside { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+/* Sprint 4: logs, forms, buttons */
+.solo { padding: 2.5rem; }
+.logs { list-style: none; margin: 0; padding: 0; }
+.logs li { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.logs p { margin: .25rem 0 0; }
+.row { display: flex; gap: .5rem; align-items: flex-start; }
+button.ghost { padding: .4rem .9rem; background: none; border: 1px solid var(--ink); color: var(--ink); }
+.split aside form { max-width: none; margin: 0; }
+select, textarea { font: inherit; padding: .65rem; border: 1px solid var(--ink); background: #fff; }
+@media (max-width: 44rem) { .logs li { flex-direction: column; } .solo { padding: 1.5rem; } }
+
+/* Cycle log visuals */
+.visuals { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-dow { text-align: center; font-size: .75rem; color: #75605f; }
+button.cal-day { padding: 0; aspect-ratio: 1; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: .85rem; }
+button.cal-day.on { background: var(--rose); border-color: var(--rose); color: #fff; }
+button.cal-day.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+.visuals svg { width: 100%; height: auto; }
+@media (max-width: 60rem) { .visuals { grid-template-columns: 1fr; } }

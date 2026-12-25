@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import Calendar from "../components/Calendar.jsx";
+import CycleChart from "../components/CycleChart.jsx";
 import { api } from "../api/client.js";
 
 const empty = { start_date: "", end_date: "", flow: "", symptoms: "", notes: "" };
@@ -45,6 +47,11 @@ export default function Cycles() {
     <div className="panel split">
       <section>
         <h1>Your cycle log</h1>
+        <div className="visuals">
+          <Calendar logs={logs} onPick={(d) => !editingId && setForm((f) => ({ ...f, start_date: d }))} />
+          <CycleChart logs={logs} />
+        </div>
+        <h2>History</h2>
         {logs.length === 0 && <p className="muted">No logs yet. Add your first one.</p>}
         <ul className="logs">
           {logs.map((l) => (
