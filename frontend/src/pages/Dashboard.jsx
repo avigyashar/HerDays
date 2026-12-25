@@ -1,4 +1,5 @@
 import { useAuth } from "../context/AuthContext.jsx";
+import Prediction from "../components/Prediction.jsx";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -9,6 +10,7 @@ export default function Dashboard() {
       <section>
         <p className="muted">Your dashboard</p>
         <h1 className="big">Namaste, {user.name}</h1>
+        {user.role === "user" && <Prediction />}
         <dl>
           <dt>User name</dt><dd>{user.name}</dd>
           <dt>Email</dt><dd>{user.email}</dd>
