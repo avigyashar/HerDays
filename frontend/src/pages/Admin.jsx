@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/client.js";
+import SymptomAdmin from "../components/SymptomAdmin.jsx";
 
 export default function Admin() {
   const [stats, setStats] = useState(null);
@@ -20,6 +21,7 @@ export default function Admin() {
             <dt>Accounts with 3 or more logs</dt><dd>{stats.active_accounts}</dd>
           </dl>
         )}
+        <SymptomAdmin />
       </section>
     </div>
   );
