@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import AccountMenu from "./AccountMenu.jsx";
+import "../styles/sidebar.css";
 
 const userLinks = [["/dashboard", "Dashboard"], ["/cycles", "Cycle log"], ["/symptoms", "Symptoms"], ["/observances", "Observances"]];
 const adminLinks = [["/dashboard", "Dashboard"], ["/admin", "Admin"]];
