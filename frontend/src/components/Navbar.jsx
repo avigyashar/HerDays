@@ -1,32 +1,44 @@
+import { useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import AccountMenu from "./AccountMenu.jsx";
+
+const userLinks = [["/dashboard", "Dashboard"], ["/cycles", "Cycle log"], ["/symptoms", "Symptoms"], ["/observances", "Observances"]];
+const adminLinks = [["/dashboard", "Dashboard"], ["/admin", "Admin"]];
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const links = user ? (user.role === "admin" ? adminLinks : userLinks) : [];
+
+  // The page needs space under its content only while the mobile tab bar is shown.
+  useEffect(() => {
+    document.body.classList.toggle("has-tabs", Boolean(user));
+  }, [user]);
+
   const signOut = async () => {
     await logout();
     navigate("/");
   };
+
   return (
-    <nav>
-      <Link to="/" className="brand">HerDays</Link>
-      <NavLink to="/terms">Terms</NavLink>
-      {user ? (
-        <>
-          <NavLink to="/dashboard">Dashboard</NavLink>
-          {user.role === "user" && <NavLink to="/cycles">Cycle log</NavLink>}
-          {user.role === "user" && <NavLink to="/symptoms">Symptoms</NavLink>}
-          {user.role === "user" && <NavLink to="/observances">Observances</NavLink>}
-          {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
-          <button className="plain" onClick={signOut}>Log out</button>
-        </>
-      ) : (
-        <>
-          <NavLink to="/login">Log in</NavLink>
-          <NavLink to="/register">Register</NavLink>
-        </>
-      )}
-    </nav>
+    <header className="topbar">
+      <div className="container">
+        <Link to="/" className="brand">HerDays</Link>
+        {user && (
+          <nav className="links tabs" aria-label="Main">
+            {links.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+          </nav>
+        )}
+        <div className="topbar-end">
+          {user ? <AccountMenu name={user.name} onLogout={signOut} /> : (
+            <nav className="links" aria-label="Account">
+              <NavLink to="/login">Log in</NavLink>
+              <NavLink to="/register">Register</NavLink>
+            </nav>
+          )}
+        </div>
+      </div>
+    </header>
   );
 }

@@ -41,8 +41,7 @@ export default function Symptoms() {
   };
 
   return (
-    <div className="panel">
-      <section className="solo">
+    <>
         <h1>Symptoms and mood</h1>
         <form onSubmit={save}>
           <label>Date
@@ -64,7 +63,6 @@ export default function Symptoms() {
           <button type="submit" disabled={!severity || !symptoms?.length}>Save entry</button>
         </form>
         {message && <p role="status">{message}</p>}
-      </section>
-    </div>
+    </>
   );
 }

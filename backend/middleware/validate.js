@@ -1,4 +1,5 @@
 import { AppError } from "../utils/AppError.js";
+import { todayInNepal } from "../utils/dates.js";
 
 const isEmail = (v) => typeof v === "string" && /^\S+@\S+\.\S+$/.test(v);
 
@@ -30,6 +31,7 @@ export const isDate = (v) => {
 export function validatePeriod(req, res, next) {
   const { start_date, end_date, flow, symptoms, notes } = req.body ?? {};
   if (!isDate(start_date)) throw new AppError("Enter a valid start date", 400);
+  if (start_date > todayInNepal()) throw new AppError("Start date cannot be in the future", 400);
   if (end_date && !isDate(end_date)) throw new AppError("Enter a valid end date", 400);
   if (end_date && end_date < start_date) throw new AppError("End date cannot be before the start date", 400);
   if (flow && !["light", "medium", "heavy"].includes(flow)) throw new AppError("Flow must be light, medium or heavy", 400);

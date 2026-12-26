@@ -110,3 +110,8 @@ test("symptom entries are private to their owner", async () => {
   assert.equal((await request(path, { cookie: admin })).status, 403);
   assert.equal((await request("/admin/symptoms", { cookie: owner, body: symptom })).status, 403);
 });
+
+test("a future start date is refused", async () => {
+  const res = await request("/periods", { cookie: owner, body: { start_date: "2999-01-01" } });
+  assert.equal(res.status, 400);
+});

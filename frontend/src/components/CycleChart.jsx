@@ -22,13 +22,13 @@ export default function CycleChart({ logs, showBs }) {
     <div>
       <p><strong>Cycle length</strong> <span className="muted small">Average {avg.toFixed(1)} days</span></p>
       <svg viewBox="0 0 300 130" role="img" aria-label="Bar chart of recent cycle lengths in days">
-        <line x1="0" x2="300" y1="110" y2="110" stroke="#3b2226" />
-        <line x1="0" x2="300" y1={y(avg)} y2={y(avg)} stroke="#a77b22" strokeDasharray="4 3" />
+        <line x1="0" x2="300" y1="110" y2="110" stroke="var(--text)" />
+        <line x1="0" x2="300" y1={y(avg)} y2={y(avg)} stroke="var(--muted)" strokeDasharray="4 3" />
         {lengths.map((l, i) => (
           <g key={l.label + i}>
-            <rect x={i * w + w * 0.2} y={y(l.days)} width={w * 0.6} height={110 - y(l.days)} fill="#8e3347" />
-            <text x={i * w + w / 2} y={y(l.days) - 4} textAnchor="middle" fontSize="9" fill="#3b2226">{l.days}</text>
-            <text x={i * w + w / 2} y="124" textAnchor="middle" fontSize="8" fill="#75605f">{l.label}</text>
+            <rect x={i * w + w * 0.2} y={y(l.days)} width={w * 0.6} height={110 - y(l.days)} fill="var(--primary)" />
+            <text x={i * w + w / 2} y={y(l.days) - 4} textAnchor="middle" fontSize="9" fill="var(--text)">{l.days}</text>
+            <text x={i * w + w / 2} y="124" textAnchor="middle" fontSize="8" fill="var(--muted)">{l.label}</text>
           </g>
         ))}
       </svg>

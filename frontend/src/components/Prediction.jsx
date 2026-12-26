@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api/client.js";
 import { formatBs } from "./bsDate.js";
 import { useShowBs } from "./useShowBs.js";
@@ -18,7 +19,14 @@ export default function Prediction() {
   if (!result) return <p>Loading estimate...</p>;
 
   const { prediction, alerts } = result;
-  if (!prediction) return <p>Log at least two period start dates to see an estimate.</p>;
+  if (!prediction) {
+    return (
+      <>
+        <p>Log at least two period start dates to see an estimate.</p>
+        <Link className="button" to="/cycles">Log a period</Link>
+      </>
+    );
+  }
 
   return (
     <>

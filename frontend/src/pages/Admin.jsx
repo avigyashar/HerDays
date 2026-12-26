@@ -9,11 +9,11 @@ export default function Admin() {
   useEffect(() => { api("/admin/stats").then(setStats).catch((e) => setError(e.message)); }, []);
 
   return (
-    <div className="panel">
-      <section className="solo">
+    <>
         <h1>Admin view</h1>
         <p className="muted">Anonymous totals only. No screen or API route returns an individual user's logs.</p>
         {error && <p className="error" role="alert">{error}</p>}
+        {!stats && !error && <p className="muted">Loading totals...</p>}
         {stats && (
           <dl>
             <dt>Registered accounts</dt><dd>{stats.accounts}</dd>
@@ -22,7 +22,6 @@ export default function Admin() {
           </dl>
         )}
         <SymptomAdmin />
-      </section>
-    </div>
+    </>
   );
 }

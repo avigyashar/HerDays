@@ -1,35 +1,31 @@
 import { Link } from "react-router-dom";
+import Calendar from "../components/Calendar.jsx";
+import { todayIso } from "../components/dates.js";
 import { useAuth } from "../context/AuthContext.jsx";
+
+const month = todayIso().slice(0, 8);
+const sampleLogs = [{ start_date: `${month}08`, end_date: `${month}12` }];
 
 export default function Landing() {
   const { user } = useAuth();
   return (
-    <div className="panel split">
+    <div className="split">
       <section>
-        <p className="muted">Sample: today is Oct 6, Ashwin 19. Cycle day 15.</p>
-        <h1 className="big">Oct 19 to Oct 25</h1>
-        <p className="muted">Kartik 2 to Kartik 8 in Bikram Sambat</p>
-
-        <div className="timeline" role="img" aria-label="Estimated window Oct 19 to 25, with observances on Oct 20 and 22">
-          <span className="range" />
-          <span className="mark first"><b>Oct 20</b></span>
-          <span className="mark second"><b>Oct 22</b></span>
-          <span className="now" />
+        <h1>HerDays helps you log your periods and see dates in both AD and Bikram Sambat.</h1>
+        <div className="row">
+          {user ? <Link className="button" to="/dashboard">Go to dashboard</Link> : (
+            <>
+              <Link className="button" to="/register">Create account</Link>
+              <Link to="/login">Log in</Link>
+            </>
+          )}
         </div>
-        <div className="ends"><span>Today</span><span>Nov 1</span></div>
-
-        <p><span className="badge">Medium confidence</span> Based on 4 past cycles.</p>
-        <Link className="button" to={user ? "/dashboard" : "/register"}>
-          {user ? "Go to dashboard" : "Create account"}
-        </Link>
+        <p><Link to="/faq">Read the frequently asked questions</Link></p>
       </section>
-
-      <aside>
-        <h2>Heads-up</h2>
-        <p><strong>Vijaya Dashami (Dashain)</strong><br />Oct 20, Kartik 3</p>
-        <p><strong>Papankusha Ekadashi</strong><br />Oct 22, Kartik 5</p>
-        <p className="muted small">An estimate can be wrong. HerDays does not predict safe days or pregnancy.</p>
-      </aside>
+      <figure className="preview">
+        <figcaption className="muted">Sample calendar. These are not real records.</figcaption>
+        <Calendar logs={sampleLogs} showBs compact />
+      </figure>
     </div>
   );
 }

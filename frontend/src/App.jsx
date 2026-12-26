@@ -1,5 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
+import Faq from "./pages/Faq.jsx";
+import Account from "./pages/Account.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
@@ -26,9 +29,12 @@ export default function App() {
           <Route path="/symptoms" element={<ProtectedRoute roles={["user"]}><Symptoms /></ProtectedRoute>} />
           <Route path="/observances" element={<ProtectedRoute roles={["user"]}><Observances /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute roles={["admin"]}><Admin /></ProtectedRoute>} />
+          <Route path="/faq" element={<Faq />} />
+          <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <Footer />
     </>
   );
 }
