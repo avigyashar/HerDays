@@ -1,36 +1,38 @@
 import { useState } from "react";
-import { formatBs } from "../components/bsDate.js";
-import { formatAd, todayIso } from "../components/dates.js";
 
-// Sample data: choices are not saved until the observances API exists.
-const observances = [
-  { id: 1, name: "Vijaya Dashami (Dashain)", date: "2026-10-21" },
-  { id: 2, name: "Papankusha Ekadashi", date: "2026-10-22" },
-  { id: 3, name: "Bhai Tika", date: "2026-11-11" },
+// Temporary list until the admin can manage observances. Choices are not saved.
+// Only fixed dates are given: lunar dates for 2084 wait for the official calendar.
+const groups = [
+  ["Every month", [["Ekadashi"], ["Aunsi (new moon)"], ["Purnima (full moon)"]]],
+  ["Usually Baisakh to Ashadh", [["Nepali New Year", "1 Baisakh 2084 (14 Apr 2027)"], ["Mata Tirtha Aunsi"], ["Buddha Jayanti"], ["Eid al-Adha (Bakar Eid)"], ["Guru Purnima"]]],
+  ["Usually Shrawan to Bhadra", [["Nag Panchami"], ["Janai Purnima"], ["Gai Jatra"], ["Krishna Janmashtami"], ["Kushe Aunsi (Father's Day)"], ["Haritalika Teej"], ["Rishi Panchami"], ["Indra Jatra"]]],
+  ["Usually Ashwin to Kartik", [["Sorha Shraddha"], ["Ghatasthapana"], ["Vijaya Dashami"], ["Kojagrat Purnima"], ["Laxmi Puja"], ["Govardhan Puja and Mha Puja"], ["Bhai Tika"], ["Chhath"]]],
+  ["Usually Mangsir to Chaitra", [["Christmas", "25 December 2027"], ["Tamu Lhosar"], ["Maghe Sankranti", "1 Magh 2084"], ["Sonam Lhosar"], ["Saraswati Puja"], ["Maha Shivaratri"], ["Gyalpo Lhosar"], ["Holi"], ["Eid al-Fitr"], ["Chaite Dashain"], ["Ram Navami"]]],
 ];
 
 export default function Observances() {
-  const [chosen, setChosen] = useState([1, 2]);
-  const toggle = (id) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
-  const today = todayIso();
-  const upcoming = observances.filter((o) => o.date >= today);
-  const past = observances.filter((o) => o.date < today).reverse();
+  const [chosen, setChosen] = useState([]);
+  const toggle = (name) => setChosen((c) => (c.includes(name) ? c.filter((x) => x !== name) : [...c, name]));
 
   return (
     <>
-      <h1>Observances you follow</h1>
-      <p>These are sample dates, and your choices are not saved yet.</p>
-      {upcoming.length === 0 && <p className="muted">No upcoming observances in this sample.</p>}
-      <ul className="observances">
-        {[...upcoming, ...past].map((o) => (
-          <li key={o.id} className={o.date < today ? "muted" : undefined}>
-            <label className="check">
-              <input type="checkbox" checked={chosen.includes(o.id)} onChange={() => toggle(o.id)} />
-              <span><strong>{o.name}</strong> {formatAd(o.date)}, {formatBs(o.date)}{o.date < today && " (past)"}</span>
-            </label>
-          </li>
-        ))}
-      </ul>
+      <h1>Observances in 2084 BS</h1>
+      <p>Most dates follow the moon and are not listed until the official 2084 calendar is published. Your choices are not saved yet.</p>
+      {groups.map(([group, items]) => (
+        <section key={group}>
+          <h2>{group}</h2>
+          <ul className="observances">
+            {items.map(([name, date]) => (
+              <li key={name}>
+                <label className="check">
+                  <input type="checkbox" checked={chosen.includes(name)} onChange={() => toggle(name)} />
+                  <span><strong>{name}</strong>{date && `, ${date}`}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }
