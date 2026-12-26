@@ -1,4 +1,4 @@
-import Accordion from "../components/Accordion.jsx";
+import Accordion from "../components/ui/Accordion.jsx";
 
 const groups = [
   ["Cycle tracking", [
@@ -8,7 +8,7 @@ const groups = [
   ]],
   ["Privacy", [
     ["Who can see my logs?", "Other users and in-app admins cannot open your period logs or symptom entries. Whoever runs the database server has technical access. Your data is not shared with third parties."],
-    ["What data is stored?", "Your name, email, a hashed password, the date your account was created, the period details you enter and your daily symptom and mood entries. Your browser keeps a login cookie and your Bikram Sambat setting."],
+    ["What data is stored?", "Your name, email, a hashed password, your profile picture, the date your account was created, the period details you enter and your daily symptom and mood entries. Your browser keeps a login cookie and your Bikram Sambat setting."],
     ["Can my data be lost?", "Yes. This is a course project and data may be reset, so do not rely on it as your only record."],
   ]],
   ["Calendar", [

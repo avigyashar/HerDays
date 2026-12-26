@@ -1,0 +1,1698 @@
+{
+ "info": {
+  "name": "HerDays API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "1 Public and auth",
+   "item": [
+    {
+     "name": "Health",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/health",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Me without login (unauthorised)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/auth/me",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Register without picture (validation)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/register",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "name",
+         "type": "text",
+         "value": "Postman User"
+        },
+        {
+         "key": "email",
+         "type": "text",
+         "value": "{{userEmail}}"
+        },
+        {
+         "key": "password",
+         "type": "text",
+         "value": "{{userPassword}}"
+        },
+        {
+         "key": "acceptedTerms",
+         "type": "text",
+         "value": "true"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Register with oversized picture (upload)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/register",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "name",
+         "type": "text",
+         "value": "Postman User"
+        },
+        {
+         "key": "email",
+         "type": "text",
+         "value": "{{userEmail}}"
+        },
+        {
+         "key": "password",
+         "type": "text",
+         "value": "{{userPassword}}"
+        },
+        {
+         "key": "acceptedTerms",
+         "type": "text",
+         "value": "true"
+        },
+        {
+         "key": "avatar",
+         "type": "file",
+         "src": "too-big.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Register with fake image (upload)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/register",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "name",
+         "type": "text",
+         "value": "Postman User"
+        },
+        {
+         "key": "email",
+         "type": "text",
+         "value": "{{userEmail}}"
+        },
+        {
+         "key": "password",
+         "type": "text",
+         "value": "{{userPassword}}"
+        },
+        {
+         "key": "acceptedTerms",
+         "type": "text",
+         "value": "true"
+        },
+        {
+         "key": "avatar",
+         "type": "file",
+         "src": "not-an-image.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Register with picture (upload)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/register",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "name",
+         "type": "text",
+         "value": "Postman User"
+        },
+        {
+         "key": "email",
+         "type": "text",
+         "value": "{{userEmail}}"
+        },
+        {
+         "key": "password",
+         "type": "text",
+         "value": "{{userPassword}}"
+        },
+        {
+         "key": "acceptedTerms",
+         "type": "text",
+         "value": "true"
+        },
+        {
+         "key": "avatar",
+         "type": "file",
+         "src": "sample.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login wrong password",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"{{userEmail}}\", \"password\": \"wrong-1234\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login validation",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login user",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"{{userEmail}}\", \"password\": \"{{userPassword}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Me",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/auth/me",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2 User",
+   "item": [
+    {
+     "name": "View profile",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/profile",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Edit profile",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/profile",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"Postman User\", \"email\": \"{{userEmail}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Edit profile (validation)",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/profile",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"\", \"email\": \"x\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Change password",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/profile/password",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"currentPassword\": \"{{userPassword}}\", \"newPassword\": \"{{userPassword}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Change password, wrong current (validation)",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/profile/password",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"currentPassword\": \"wrong-1234\", \"newPassword\": \"{{userPassword}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Change password, weak new one (validation)",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/profile/password",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"currentPassword\": \"{{userPassword}}\", \"newPassword\": \"short\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Replace picture (upload)",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/profile/avatar",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "avatar",
+         "type": "file",
+         "src": "sample.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Remove picture (forbidden for users)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/profile/avatar",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add period",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/periods",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"start_date\": \"2026-01-05\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+         "if (pm.response.code < 300) pm.collectionVariables.set(\"periodId\", pm.response.json().id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add period (validation)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/periods",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"start_date\": \"2999-01-01\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "List periods",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/periods",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Edit period",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/periods/{{periodId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"start_date\": \"2026-01-05\", \"end_date\": \"2026-01-09\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Prediction",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/predictions",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete period",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/periods/{{periodId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Admin stats (forbidden)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/admin/stats",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Admin users (forbidden)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/admin/users",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3 Admin",
+   "item": [
+    {
+     "name": "Login admin",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"{{adminEmail}}\", \"password\": \"{{adminPassword}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Totals",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/admin/stats",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Users",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/admin/users",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Admin cannot read periods (forbidden)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/periods",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Admin cannot read predictions (forbidden)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/predictions",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Admin cannot read symptom logs (forbidden)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/symptom-logs",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add symptom",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/admin/symptoms",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name_en\": \"Postman symptom {{$timestamp}}\", \"name_ne\": \"\\u092a\\u0930\\u0940\\u0915\\u094d\\u0937\\u0923\", \"category\": \"symptom\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+         "if (pm.response.code < 300) pm.collectionVariables.set(\"symptomId\", pm.response.json().id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add symptom (validation)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/admin/symptoms",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "List all symptoms",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/admin/symptoms",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Edit symptom",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/admin/symptoms/{{symptomId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name_en\": \"Postman edited {{$timestamp}}\", \"name_ne\": \"\\u092a\\u0930\\u0940\\u0915\\u094d\\u0937\\u0923\", \"category\": \"symptom\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Show symptom",
+     "request": {
+      "method": "PATCH",
+      "url": "{{baseUrl}}/api/admin/symptoms/{{symptomId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"active\": true}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add observance with image (upload)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/observances",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "title",
+         "type": "text",
+         "value": "Postman day"
+        },
+        {
+         "key": "ad_date",
+         "type": "text",
+         "value": "2027-01-15"
+        },
+        {
+         "key": "description",
+         "type": "text",
+         "value": "Test"
+        },
+        {
+         "key": "image",
+         "type": "file",
+         "src": "sample.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+         "if (pm.response.code < 300) pm.collectionVariables.set(\"observanceId\", pm.response.json().id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add observance (validation)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/observances",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add observance, fake image (upload)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/observances",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "title",
+         "type": "text",
+         "value": "Postman day"
+        },
+        {
+         "key": "ad_date",
+         "type": "text",
+         "value": "2027-01-15"
+        },
+        {
+         "key": "description",
+         "type": "text",
+         "value": "Test"
+        },
+        {
+         "key": "image",
+         "type": "file",
+         "src": "not-an-image.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Replace observance image (upload)",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/observances/{{observanceId}}",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "title",
+         "type": "text",
+         "value": "Postman day"
+        },
+        {
+         "key": "ad_date",
+         "type": "text",
+         "value": "2027-01-15"
+        },
+        {
+         "key": "description",
+         "type": "text",
+         "value": "Test"
+        },
+        {
+         "key": "image",
+         "type": "file",
+         "src": "sample.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add article with image (upload)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/articles",
+      "header": [],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "title",
+         "type": "text",
+         "value": "Postman article"
+        },
+        {
+         "key": "body",
+         "type": "text",
+         "value": "Test text"
+        },
+        {
+         "key": "image",
+         "type": "file",
+         "src": "sample.png"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
+         "if (pm.response.code < 300) pm.collectionVariables.set(\"articleId\", pm.response.json().id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add article (validation)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/articles",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Edit article",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/articles/{{articleId}}",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"title\": \"Postman article\", \"body\": \"Test text\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "4 User again",
+   "item": [
+    {
+     "name": "Login user",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"{{userEmail}}\", \"password\": \"{{userPassword}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Active symptoms",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/symptoms",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Save symptom entry",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/symptom-logs/2026-01-05",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"entries\": [{\"symptom_id\": {{symptomId}}, \"severity\": 2}]}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Save entry (validation)",
+     "request": {
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/symptom-logs/2026-01-05",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"entries\": \"no\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "View entry",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/symptom-logs/2026-01-05",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Entry history",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/symptom-logs",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete entry",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/symptom-logs/2026-01-05",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "List observances",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/observances",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Follow",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/observances/{{observanceId}}/follow",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Unfollow",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/observances/{{observanceId}}/follow",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "List articles",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/articles",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add observance (forbidden)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/observances",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"title\": \"Postman day\", \"ad_date\": \"2027-01-15\", \"description\": \"Test\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add article (forbidden)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/articles",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"title\": \"Postman article\", \"body\": \"Test text\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "5 Clean up and logout",
+   "item": [
+    {
+     "name": "Login admin",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/login",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"email\": \"{{adminEmail}}\", \"password\": \"{{adminPassword}}\"}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete observance",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/observances/{{observanceId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete article",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/articles/{{articleId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Delete symptom",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/admin/symptoms/{{symptomId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Remove admin picture",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/profile/avatar",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Logout",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/auth/logout",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Symptom logs after logout (unauthorised)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/symptom-logs",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

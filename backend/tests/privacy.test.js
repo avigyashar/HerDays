@@ -1,7 +1,9 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import app from "../app.js";
-import pool from "../config/db.js";
+import { registerForm } from "./helpers.js";
+import app from "../src/app.js";
+import pool from "../src/config/db.js";
+import { initDb } from "../src/config/initDb.js";
 
 let server;
 let base;
@@ -22,13 +24,13 @@ async function request(path, { cookie, body, method = body ? "POST" : "GET" } = 
 }
 
 async function register(email) {
-  const body = { name: "Test", email, password: "password1", acceptedTerms: true };
-  const res = await request("/auth/register", { body });
+  const res = await fetch(`${base}/api/auth/register`, { method: "POST", body: registerForm(email) });
   return res.headers.get("set-cookie").split(";")[0];
 }
 
 before(async () => {
   assert.ok(process.env.DB_NAME.endsWith("_test"), "Refusing to empty a non-test database");
+  await initDb();
   await pool.query("TRUNCATE users RESTART IDENTITY CASCADE");
   server = app.listen(0);
   base = `http://localhost:${server.address().port}`;
