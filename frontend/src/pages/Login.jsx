@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import AuthForm from "../components/AuthForm.jsx";
+import AuthForm from "../components/auth/AuthForm.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const fields = [

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import AuthForm from "../components/AuthForm.jsx";
+import AuthForm from "../components/auth/AuthForm.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const fields = [
@@ -12,7 +12,7 @@ export default function Register() {
   const { register } = useAuth();
   return (
     <>
-      <AuthForm title="Create your account" action="Create account" fields={fields} submit={register}>
+      <AuthForm title="Create your account" action="Create account" fields={fields} submit={register} picture>
         <label className="check">
           <input type="checkbox" name="acceptedTerms" required />
           <span>I accept the <Link to="/terms" target="_blank">terms and conditions</Link></span>

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatBs, formatBsRange, toBs } from "../src/components/bsDate.js";
+import { formatBs, formatBsRange, toBs } from "../src/utils/bsDate.js";
 
 // AD and BS pairs checked against published Nepali calendars, not against the library.
 const knownPairs = [

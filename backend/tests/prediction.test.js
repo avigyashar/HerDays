@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { predictNextPeriod } from "../utils/prediction.js";
-import { cycleAlerts } from "../utils/alerts.js";
+import { predictNextPeriod } from "../src/utils/prediction.js";
+import { cycleAlerts } from "../src/utils/alerts.js";
 
 const steady = ["2026-01-01", "2026-01-29", "2026-02-28", "2026-04-01"];
 

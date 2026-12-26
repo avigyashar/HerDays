@@ -20,3 +20,10 @@ Frontend tests (no database needed):
 
     cd frontend
     npm test
+
+## Run it
+
+    cd backend && npm install && npm run dev
+    cd frontend && npm install && npm run dev
+
+Uploads are saved in `backend/uploads/` and are not committed. API tests are in `postman/`.

@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
-import Calendar from "../components/Calendar.jsx";
-import CycleChart from "../components/CycleChart.jsx";
-import Dialog from "../components/Dialog.jsx";
-import LogForm from "../components/LogForm.jsx";
-import LogHistory from "../components/LogHistory.jsx";
-import Toast from "../components/Toast.jsx";
-import { formatBs } from "../components/bsDate.js";
-import { findLog, formatAd } from "../components/dates.js";
-import { useShowBs } from "../components/useShowBs.js";
+import Calendar from "../components/cycles/Calendar.jsx";
+import CycleChart from "../components/cycles/CycleChart.jsx";
+import Dialog from "../components/ui/Dialog.jsx";
+import LogForm from "../components/cycles/LogForm.jsx";
+import LogHistory from "../components/cycles/LogHistory.jsx";
+import Toast from "../components/ui/Toast.jsx";
+import { formatBs } from "../utils/bsDate.js";
+import { findLog, formatAd } from "../utils/dates.js";
+import { useShowBs } from "../hooks/useShowBs.js";
 import { api } from "../api/client.js";
 
 export default function Cycles() {
@@ -83,7 +83,7 @@ export default function Cycles() {
 
       {panel && (
         <Dialog title={panel.id ? "Edit log" : `Log ${showBoth(panel.start_date)}`} className="sheet" onClose={() => setPanel(null)}>
-          <LogForm log={panel} suggestions={suggestions} showBs={showBs} onSaved={saved} onCancel={() => setPanel(null)} />
+          <LogForm log={panel} suggestions={suggestions} showBs={showBs} onSaved={saved} />
         </Dialog>
       )}
       {deleting && (
@@ -91,7 +91,6 @@ export default function Cycles() {
           <p>The log starting {showBoth(deleting.start_date)} will be removed. This cannot be undone.</p>
           <div className="row">
             <button type="button" onClick={remove}>Delete</button>
-            <button type="button" className="ghost" onClick={() => setDeleting(null)}>Cancel</button>
           </div>
         </Dialog>
       )}
