@@ -23,3 +23,20 @@ DELETE FROM period_logs older USING period_logs newer
   WHERE older.user_id = newer.user_id AND older.start_date = newer.start_date AND older.id < newer.id;
 ALTER TABLE period_logs ALTER COLUMN user_id SET NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS period_logs_user_start ON period_logs (user_id, start_date);
+
+CREATE TABLE IF NOT EXISTS symptoms (
+  id SERIAL PRIMARY KEY,
+  name_en VARCHAR(60) NOT NULL UNIQUE,
+  name_ne VARCHAR(60) NOT NULL,
+  category VARCHAR(10) NOT NULL CHECK (category IN ('symptom', 'mood')),
+  active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS symptom_logs (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  symptom_id INTEGER NOT NULL REFERENCES symptoms(id),
+  log_date DATE NOT NULL,
+  severity SMALLINT NOT NULL CHECK (severity BETWEEN 1 AND 3),
+  UNIQUE (user_id, symptom_id, log_date)
+);
