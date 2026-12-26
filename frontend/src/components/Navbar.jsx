@@ -16,6 +16,7 @@ export default function Navbar() {
         <>
           <NavLink to="/dashboard">Dashboard</NavLink>
           {user.role === "user" && <NavLink to="/cycles">Cycle log</NavLink>}
+          {user.role === "user" && <NavLink to="/symptoms">Symptoms</NavLink>}
           {user.role === "user" && <NavLink to="/observances">Observances</NavLink>}
           {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
           <button className="plain" onClick={signOut}>Log out</button>

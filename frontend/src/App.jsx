@@ -6,6 +6,7 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Terms from "./pages/Terms.jsx";
 import Cycles from "./pages/Cycles.jsx";
+import Symptoms from "./pages/Symptoms.jsx";
 import Observances from "./pages/Observances.jsx";
 import Admin from "./pages/Admin.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/cycles" element={<ProtectedRoute roles={["user"]}><Cycles /></ProtectedRoute>} />
+          <Route path="/symptoms" element={<ProtectedRoute roles={["user"]}><Symptoms /></ProtectedRoute>} />
           <Route path="/observances" element={<ProtectedRoute roles={["user"]}><Observances /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute roles={["admin"]}><Admin /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
