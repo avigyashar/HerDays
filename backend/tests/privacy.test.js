@@ -96,3 +96,17 @@ test("estimates use only the logged-in user's cycles", async () => {
   assert.deepEqual((await request("/predictions", { cookie: other })).data, { prediction: null, alerts: [] });
   assert.equal((await request("/predictions", { cookie: admin })).status, 403);
 });
+
+test("symptom entries are private to their owner", async () => {
+  await pool.query("TRUNCATE symptoms RESTART IDENTITY CASCADE");
+  const symptom = { name_en: "Headache", name_ne: "टाउको दुखाइ", category: "symptom" };
+  const { data } = await request("/admin/symptoms", { cookie: admin, body: symptom });
+  const body = { entries: [{ symptom_id: data.id, severity: 2 }] };
+  const path = "/symptom-logs/2026-01-05";
+
+  assert.equal((await request(path, { cookie: owner, body, method: "PUT" })).status, 200);
+  assert.equal((await request(path, { cookie: owner })).data.length, 1);
+  assert.deepEqual((await request(path, { cookie: other })).data, []);
+  assert.equal((await request(path, { cookie: admin })).status, 403);
+  assert.equal((await request("/admin/symptoms", { cookie: owner, body: symptom })).status, 403);
+});
